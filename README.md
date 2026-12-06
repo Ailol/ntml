@@ -1,17 +1,21 @@
-This repository hosts the [HTML Standard](https://html.spec.whatwg.org/).
+# NTML · minimal HTML
 
-### Code of conduct
+GP's independent presentation lane. The full WHATWG HTML Standard reference is retained on main at [725b644](https://github.com/Ailol/ntml/tree/725b6445ba0f148b9213c97db1d31bcd6dcdfef7). Original upstream: [whatwg/html](https://github.com/whatwg/html); original LICENSE retained. This branch is a deliberately limited independent profile, not a replacement for the HTML Standard or a browser engine.
 
-We are committed to providing a friendly, safe and welcoming environment for all. Please read and respect the [WHATWG Code of Conduct](https://whatwg.org/code-of-conduct).
+The C99 program emits a 210-byte default HTML document. Only a local PNG basename is accepted as input; the raster producer owns image generation. The HTML has a title, character encoding, viewport, image and alternative text. No scripts, CSS framework, network fetching by the C program, parser, or rasterizer. A browser is still required for display. The referenced image must be placed next to index.html; the program does not verify image existence, format or content. The QL file is a theoretical interface, not an executable compiler input.
 
-### Contribution opportunities
+Build (GCC or Clang):
 
-We appreciate all contributions, see the [guidelines for contributing](.github/CONTRIBUTING.md) for details, including information on how to build HTML output from the `source` file so you can preview your changes locally.
+    cc -std=c99 -O2 -Wall -Wextra -Werror ntml.c -o ntml
+    ./ntml teapot.png > index.html
 
-### Tests
+Windows (GCC):
 
-Tests are in the `html/` directory of the [web-platform-tests repository](https://github.com/web-platform-tests/wpt).
+    gcc -std=c99 -O2 -Wall -Wextra -Werror ntml.c -o ntml.exe
+    .\ntml.exe teapot.png > index.html
 
-### Blame
+Use a shell with UTF-8 redirection (cmd.exe or PowerShell 7.4+); Windows PowerShell 5.1 may emit UTF-16 when using redirection.
 
-As the `source` file is too large for [GitHub's blame utility](https://help.github.com/articles/tracing-changes-in-a-file/), use [blame for `source` on searchfox](https://searchfox.org/whatwg-html/source/source) instead.
+Local Linux validation: C99 compilation succeeded; three valid filenames, eleven invalid filenames, excess arguments and default output tested. All 16 cases passed. Browser rendering and teapot integration not yet tested.
+
+The branch intentionally omits the upstream specification and demo assets from its working tree, while preserving Git history. The 210-byte output is not equivalent to the 8,168,487-byte specification; they serve different roles. No claim that 99% of browser functionality has been preserved.
