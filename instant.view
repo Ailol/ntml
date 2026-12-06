@@ -1,0 +1,26 @@
+view{
+    device = screen.ql
+    structure ≡ figma
+    code ≡ .
+    entry ≡ supersekt.ql
+
+    .nml{
+        source ≡ selected(designer | UU)
+        base ≡ immutable(weight(source))
+    }
+
+    .ntml{
+        knob ≡ phase
+        extent ≡ [0,63]
+        initial ≡ 0
+        adjust(phase){yield(u6(phase),rep(.nml.base,phase))}
+        retain ≡ .nml.base
+    }
+
+    .kvante{
+        admit ≡ explicit_policy
+        unknown ≡ stop_projection
+    }
+
+    .nit ≡ admitted(.ntml)
+}
