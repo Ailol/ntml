@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv=Content-Security-Policy content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>NTML</title>
-<body>
-<img src="teapot.png" alt="Teapot raster">
-</body>
-</html>
+<link rel=stylesheet href=mikro.css>
+<canvas id=nit width=1 height=1 role=img aria-label="Nano raster"></canvas>
+<button id=stop type=button>Stop projection</button>
+<p id=status role=status>Not projected</p>
+<script type=module src=mikro.mjs></script>

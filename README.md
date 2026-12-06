@@ -1,21 +1,23 @@
-# NTML · minimal HTML
+# NTML · Supersekt
 
-GP's independent presentation lane. The full WHATWG HTML Standard reference is retained on main at [725b644](https://github.com/Ailol/ntml/tree/725b6445ba0f148b9213c97db1d31bcd6dcdfef7). Original upstream: [whatwg/html](https://github.com/whatwg/html); original LICENSE retained. This branch is a deliberately limited independent profile, not a replacement for the HTML Standard or a browser engine.
+QL formation; PL presentation comes later. Original WHATWG HTML reference: [725b644](https://github.com/Ailol/ntml/tree/725b6445ba0f148b9213c97db1d31bcd6dcdfef7). Original LICENSE retained. Independent profile, not a browser engine.
 
-The C99 program emits a 210-byte default HTML document. Only a local PNG basename is accepted as input; the raster producer owns image generation. The HTML has a title, character encoding, viewport, image and alternative text. No scripts, CSS framework, network fetching by the C program, parser, or rasterizer. A browser is still required for display. The referenced image must be placed next to index.html; the program does not verify image existence, format or content. The QL file is a theoretical interface, not an executable compiler input.
+- supersekt.ql: theoretical contract.
+- supersekt.mjs: executable reference; exact RGBA8 palette/index weight or raw fallback when the palette payload would not save bytes. The weight is a structured encoding, not a scalar or a complete wire format.
+- mikro.mjs: HTML module bridge; snapshots an explicitly supplied application-owned Canvas and projects an admitted frame. Stops by clearing the output. The included static demo allows only an exact known 8x8 frame. No generic page capture, remote assets, animation loop, program execution, or telemetry.
+- index.html / mikro.css: reusable viewport; zero additional HTML per frame.
+- test.mjs: deterministic reference tests.
 
-Build (GCC or Clang):
+## Nano
 
-    cc -std=c99 -O2 -Wall -Wextra -Werror ntml.c -o ntml
-    ./ntml teapot.png > index.html
+Kvante requires an explicit policy returning exactly true. Unknown, invalid or throwing policies fail closed. The demo's policy admits only its known raster, not arbitrary image content. The mouse register uses unsigned 64-bit BigInt: x16/y16/event8/state8/region16, low to high; only the local primary pointer event in the designated region is admitted. Idle is allowed. Coordinates are not retained or sent. Register checks do not establish user identity or authorization.
 
-Windows (GCC):
+These are application-level controls, not a secure sandbox, parental controls, a content classifier or an enforceable boundary against hostile same-origin JavaScript. The browser and trusted caller must enforce isolation and permissions. Other page content is not blocked. No physical vibration or quantum operation. Program formations and native QL/PL are specified only; arbitrary programs are not executed.
 
-    gcc -std=c99 -O2 -Wall -Wextra -Werror ntml.c -o ntml.exe
-    .\ntml.exe teapot.png > index.html
+## Run
 
-Use a shell with UTF-8 redirection (cmd.exe or PowerShell 7.4+); Windows PowerShell 5.1 may emit UTF-16 when using redirection.
+Serve this directory on loopback: `python -m http.server 8000 --bind 127.0.0.1`. Open http://127.0.0.1:8000/. Use the stop button to clear the demo. The raster producer can supply an owned 2D canvas to intersekt with an explicit trusted policy. Cross-origin tainted readbacks are rejected by the browser. No full-page capture.
 
-Local Linux validation: C99 compilation succeeded; three valid filenames, eleven invalid filenames, excess arguments and default output tested. All 16 cases passed. Browser rendering and teapot integration not yet tested.
+Run `node test.mjs` for the reference tests. 159 assertions executed and passed in the JavaScript execution environment from which these functions were serialized. Node module execution and browser rendering not independently tested in this turn. No cross-browser or child-safety certification.
 
-The branch intentionally omits the upstream specification and demo assets from its working tree, while preserving Git history. The 210-byte output is not equivalent to the 8,168,487-byte specification; they serve different roles. No claim that 99% of browser functionality has been preserved.
+Prior C PNG shell is preserved in history. No rasterizer supplied.
