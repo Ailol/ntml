@@ -1,22 +1,18 @@
 #include <stdio.h>
-#include <string.h>
 
-static int image_name(const char *s)
+int main(void)
 {
-    size_t n = strlen(s), i;
-    if (n < 5 || n > 128 || s[0] == '.' || strcmp(s+n-4, ".png")) return 0;
-    for (i=0; i<n; ++i) {
-        unsigned char c = (unsigned char)s[i];
-        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
-              (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '.')) return 0;
-    }
-    return 1;
-}
-
-int main(int argc, char **argv)
-{
-    const char *image = argc == 2 ? argv[1] : "teapot.png";
-    if (argc > 2 || !image_name(image)) return 1;
-    if (printf("<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>NTML</title>\n<body>\n<img src=\"%s\" alt=\"Teapot raster\">\n</body>\n</html>\n", image) < 0) return 2;
-    return fflush(stdout) == EOF ? 2 : 0;
+    if (fputs(
+        "<!doctype html>\n"
+        "<html lang=en>\n"
+        "<meta charset=utf-8>\n"
+        "<meta name=viewport content=\"width=device-width,initial-scale=1\">\n"
+        "<meta http-equiv=Content-Security-Policy content=\"default-src 'none'; script-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'\">\n"
+        "<title>NTML</title>\n"
+        "<label>Raster <input id=file type=file accept=.png></label>\n"
+        "<p id=status role=status>Choose a local PNG.</p>\n"
+        "<canvas id=map width=1 height=1 role=img aria-label=\"Raster preview\"></canvas>\n"
+        "<script src=canvas.js></script>\n"
+        , stdout) == EOF) return 1;
+    return fflush(stdout) == EOF ? 1 : 0;
 }

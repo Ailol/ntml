@@ -1,10 +1,12 @@
 ntml{
     cir{
         source ≡ local_png
-        presentation ≡ html_image
+        presentation ≡ canvas
         raster ≡ external
+        extent ≡ [1,2048]
+        bytes_max ≡ 8388608
     }
 
-    form(image){yield(local_png_name(image), html(image))}
+    form(image){yield(admitted_png(image), static_canvas(image))}
     effect ≡ local_presentation
 }
