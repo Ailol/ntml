@@ -1,13 +1,17 @@
-# NTML
+# NTML · Nano TV
 
-HTML is the presentation base. QL defines formation.
+HTML is the native host. NTML is the formation. PL comes after.
 
-- `index.html` — standalone HTML; no JavaScript, external CSS, framework or build step.
-- `supersekt.ql` — theoretical formation and admission contract.
-- `LICENSE` — original WHATWG license.
+`index.html` opens a local, sandboxed `tv.html` automatically. The TV presents `nano.png` when supplied by the raster producer. No raster is bundled. No JavaScript, C, external CSS, framework, capture or telemetry. The TV is visible and separate from the host, not a hidden observer. Serve the directory over a trusted local HTTP server; place the intended raster beside the HTML files. The browser loads the frame once; live updates are not implemented.
 
-Place the admitted raster at `nano.png` beside `index.html`, then open the HTML in a browser or serve it locally. No raster is bundled. Browser-native image display is the only presentation behavior; no Canvas drawing, live sensing, mouse-register handling or Kvante enforcement runs in this base. The CSP restricts resource types and origins when enforced by the browser; it is not a child-safety system.
+## Dispatch boundary
 
-The raster producer must perform admission before providing the image. Live projection gating and the QL/PL realization remain to be implemented. The earlier JavaScript reference and its 159 reference assertions are preserved in [a5ad8b6](https://github.com/Ailol/ntml/tree/a5ad8b68c0e03577be79b0c3b8df8398a0fdb655); they do not verify this HTML-only profile.
+The [HTML iframe specification](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element) already defines native nested document navigation. The frame grants no sandbox exceptions. Its CSP limits image resources to its own site when enforced. These are limited browser controls, not a complete security or child-safety system.
 
-Original [WHATWG HTML](https://github.com/whatwg/html) reference retained in [725b644](https://github.com/Ailol/ntml/tree/725b6445ba0f148b9213c97db1d31bcd6dcdfef7).
+`supersekt.ql` remains the formation contract. The [HTML script specification](https://html.spec.whatwg.org/multipage/scripting.html#the-script-element) treats a custom MIME type such as application/ql as a data block, not executable code. A future native QL dispatch hook must recognize that type, parse a bounded QL grammar, bind only admitted inputs, verify constraints, and deliver an approved raster or an empty projection. It must not acquire host document access or execute arbitrary programs. This is a proposed browser integration, not a change to the WHATWG standard or an implemented runner. The static TV does not execute QL, enforce Kvante, observe other pages, or process mouse registers. Admission belongs to the future realization layer; only already-admitted raster material should be supplied.
+
+## Verification
+
+The host and TV were checked for absence of scripts and for the intended iframe sandbox and CSP declarations. Chromium navigation to the temporary loopback fixture was blocked by the test environment (ERR_BLOCKED_BY_ADMINISTRATOR). Runtime behavior and cross-browser compatibility remain unverified.
+
+Original [WHATWG HTML](https://github.com/whatwg/html) reference retained at [725b644](https://github.com/Ailol/ntml/tree/725b6445ba0f148b9213c97db1d31bcd6dcdfef7). Original LICENSE retained. The earlier JavaScript reference is preserved in [a5ad8b6](https://github.com/Ailol/ntml/tree/a5ad8b68c0e03577be79b0c3b8df8398a0fdb655), not used by this profile.
